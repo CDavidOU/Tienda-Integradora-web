@@ -5,12 +5,10 @@ const PORT = process.env.PORT || 3001;
 
 app.use(express.json());
 
-// Endpoint 1: Ruta de salud
 app.get("/", (req, res) => {
   res.json({ servicio: "auxiliar-descuentos", estado: "ok" });
 });
 
-// Tus reglas de descuento (anota estos mismos porcentajes para tu README)
 const DESCUENTOS = {
   electronica: 15,
   ropa: 20,
@@ -21,13 +19,12 @@ const DESCUENTOS = {
 
 function normalizar(texto) {
   return String(texto)
-    .trim()
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "");
+      .trim()
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "");
 }
 
-// Endpoint 2: GET /api/descuento?precio=500&categoria=Electronica
 app.get("/api/descuento", (req, res) => {
   const precio = parseFloat(req.query.precio);
   const categoria = req.query.categoria || "";
